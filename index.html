@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHREYAS 2026 | MEMORIA</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;700;900&display=swap');
+    
+    body { font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; background-color: #dcd3c1; width: 100%; }
+    h1, h2, h3, h4 { font-family: 'Cinzel', serif; }
+
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    .glimmer-text {
+        background: linear-gradient(90deg, #d97706 0%, #fbbf24 45%, #ffffff 50%, #fbbf24 55%, #d97706 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 3s infinite linear;
+        display: inline-block;
+    }
+    .glimmer-bg-maroon {
+        background: linear-gradient(90deg, #800000 0%, #a52a2a 45%, #ff4d4d 50%, #a52a2a 55%, #800000 100%);
+        background-size: 200% 100%;
+        animation: shimmer 3s infinite linear;
+    }
+    .glimmer-bg-amber {
+        background: linear-gradient(90deg, #d97706 0%, #f59e0b 45%, #ffffff 50%, #f59e0b 55%, #d97706 100%);
+        background-size: 200% 100%;
+        animation: shimmer 3s infinite linear;
+    }
+
+    .hero-container { 
+        position: relative; 
+        width: 100%; 
+        min-height: auto; 
+        background-color: #dcd3c1; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        overflow: hidden;
+    }
+
+    .hero-img { 
+        width: 100%; 
+        height: auto;
+        object-fit: contain; 
+        display: block; 
+    }
+
+    .btn-middle-wrap {
+        position: absolute; 
+        bottom: 6%; 
+        left: 50%; 
+        transform: translateX(-50%);
+        display: flex; 
+        gap: 40px; 
+        z-index: 50; 
+        width: 100%; 
+        justify-content: center;
+    }
+
+    .btn-main {
+        padding: 1.4rem 4rem; 
+        border-radius: 9999px; 
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 0.15em; 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5); 
+        text-transform: uppercase; 
+        white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+        .btn-middle-wrap {
+            position: relative; 
+            bottom: 0;
+            left: 0;
+            transform: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 40px 0; 
+            background-image: url('./INTERCOLLEGIATE BG.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .btn-main {
+            padding: 1rem 2rem;
+            font-size: 0.8rem;
+            width: 85%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem !important;
+        }
+    }
+
+a, p, li, span, h1, h2, h3 {
+    overflow-wrap: break-word; 
+    word-wrap: break-word;
+    word-break: normal;
+}
+
+@keyframes border-rotate {
+    100% { transform: rotate(360deg); }
+}
+
+.golden-border-box {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.golden-border-box::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: 50% 50%, 50% 50%;
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-image: linear-gradient(#d97706, #fbbf24);
+    animation: border-rotate 4s linear infinite;
+}
+
+.golden-border-box::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 4px; 
+    top: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    background: #1a0000; 
+    border-radius: 10px;
+}
+
+@keyframes subtle-amber-glow {
+    0%, 100% { 
+        box-shadow: 0 0 4px #d97706, 0 0 8px rgba(217, 119, 6, 0.3); 
+        border-color: #d97706; 
+    }
+    50% { 
+        box-shadow: 0 0 12px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.5); 
+        border-color: #fbbf24; 
+    }
+}
+
+.btn-neon-rules {
+    border: 2px solid #d97706; 
+    background: rgba(255, 255, 255, 0.8);
+    animation: subtle-amber-glow 3s infinite ease-in-out;
+    transition: all 0.4s ease;
+}
+
+.btn-neon-rules:hover {
+    background-color: #d97706;
+    color: white !important;
+    box-shadow: 0 0 15px #fbbf24;
+    transform: translateY(-1px);
+}
+
+    .btn-maroon { background-color: #800000; color: white; border: 2px solid #800000; }
+    .btn-amber { background-color: #d97706; color: white; border: 2px solid #d97706; }
+    .btn-main:hover { transform: scale(1.05); filter: brightness(1.1); }
+    .glass { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.3); }
+    .map-wrapper { width: 100%; max-width: 100%; height: auto; border-radius: 1rem; overflow: hidden; border: 4px solid #d97706; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+</style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const App = () => {
+            const [page, setPage] = useState('HOME');
+
+            useEffect(() => { window.scrollTo(0, 0); }, [page]);
+
+            const NavBtn = ({ label, target }) => (
+                <button onClick={() => setPage(target)} 
+                        className={`px-4 py-2 transition-all font-black text-[11px] tracking-widest uppercase ${page === target ? 'bg-amber-500 text-[#800000]' : 'text-white hover:text-amber-300'}`}>
+                    {label}
+                </button>
+            );
+
+            const onStage = [
+                { 
+                    name: "GROUP DANCE – (Choreo Mystica)", 
+                    desc: "Celebrates teamwork, rhythm, and creativity in a synchronized performance.", 
+                    rules: [
+                        "Team Event - 6 to 8 members per team.",
+                        "Duration - 5 minutes + 1 minute for stage setup.",
+                        "Participants are required to showcase the origin and cultural significance of the chosen style or form.",
+                        "The performance must strictly follow the event theme provided by the organizers.",
+                        "Costumes are mandatory and should align with the theme. Creative costumes that complement the dance performance are encouraged.",
+                        "Performances will be judged based on choreography, creativity, synchronization, stage presence, costume, and overall impact. Vulgarity in terms of costumes, performance, gestures, and lyrics will lead to disqualification.",
+                        "Props or stage setups are allowed, but teams must ensure that they are safely used.",
+                        <span className="font-bold">The final audio track should be mailed to <a href="mailto:shasunshreyas@shasuncollege.edu.in" className="underline text-blue-600">shasunshreyas@shasuncollege.edu.in</a> on or before 10th February, 2026 along with names of all the participants, college name, event name, and phone number of the team lead.</span>
+                    ],
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSfCPVulSyM8I7iDIR0LGaUZXtF4yXQsM_D9RBU3hGPNbVeKhw/viewform?usp=header"
+                },
+                { 
+                    name: "FASHION WALK - (Cultura Couture)", 
+                    desc: "Stylish showcase of elegance and personality through attire.", 
+                    rules: [
+                        "Team Event - 6 to 8 members per team.",
+                        "Duration - 5 minutes + 1 minute for stage setup.",
+                        "Participants are required to showcase the origin and cultural significance.",
+                        "The requirements for the costumes and makeup must be brought by the participants.",
+                        "The participants must explain their concept, followed by a Q&A session with the judge.",
+                        <span className="font-bold">The final audio track should be mailed to <a href="mailto:shasunshreyas@shasuncollege.edu.in" className="underline text-blue-600">shasunshreyas@shasuncollege.edu.in</a> on or before 10th February, 2026 along with names of all the participants, college name, event name, and phone number of the team lead.</span>,
+                        "No vulgarity will be allowed or tolerated in relation to clothing, body language and audio.",
+                        "The judges decision will be final and binding."
+                    ],
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSfdKipqDKJ8rVXQhvfp8quk0xYvwIx5748j520SM-yzClZUGg/viewform?usp=header"
+                },
+                { 
+                    name: "SOLO ADAPTUNE - (Mystara Solo)", 
+                    desc: "Individual talent improvised to music played on spot.", 
+                    rules: [
+                        "Individual event.",
+                        "Duration – 3 minutes.",
+                        "There are 2 rounds in total. The final round comes with a twist (will be revealed on the spot).",
+                        "The performance will be judged based on the improvised choreography, adaptability, energy, musicality, stage presence and overall performance of the participant.",
+                        "The performance must be in response to the music played by the organizers, and the participants must adapt to the given style.",
+                        "The decision of the judges will be final and binding."
+                    ],
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSfexpSYySJQq5CON_Rfhon4OQg5UBmVzyXZ7O0XpSpEsD0GKA/viewform?usp=header"
+                },
+                { 
+                    name: "MISS SHREYAS (Title Event)", 
+                    desc: "Ultimate individual title based on wins across events.", 
+                    rules: [
+                        "This is an individual event, and participants will be chosen based on their maximum number of wins in both on-stage and off-stage events.",
+                        "The event will consist of multiple rounds, including Q&A sessions and tasks given by the judges.",
+                        "The participant who performs the best across all rounds and exhibits exceptional qualities will be declared as the title winner of the event, Miss Shreyas.",
+                        "The judges decision will be final and binding throughout all the rounds of the event.",
+                        "Participants must maintain respectful behaviour towards other contestants, judges, and organizers.",
+                        "Any form of misconduct will result in disqualification."
+                    ],
+                    regLink: null 
+                }
+            ];
+
+            const offStage = [
+                { 
+                    name: "GROUP SINGING – (Mystara Vox)",
+                    desc: "A harmonious group performance showcasing coordination, melody, and musical unity.",  
+                    rules: [
+                        "Team Event - 5 members per team.",
+                        "Duration - 3 minutes + 1 minute for stage setup.",
+                        "Participants are required to showcase the origin and cultural significance of the chosen genres.",
+                        "Musical instruments and beatboxing are allowed; but participants must bring their own instruments.",
+                        "Use of singing sheets and lyric sheets is permitted.",
+                        "The performance will be judged on vocal harmony, rhythm, synchronization, stage presence, creativity, and overall impact.",
+                        "Pre-recorded vocals or karaoke are not allowed; all vocals must be live.",
+                        "Teams must ensure that their performance is appropriate, respectful and free from offensive content.",
+                        "The decision of the judges will be final and binding."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLScKIZDHSLFMkGdQNEDucD8yIDWSAwrFus5hO9fEPBTe16rK1w/viewform?usp=header" 
+                },
+                { 
+                    name: "ADZAP – (Echo Ads)",
+                    desc: "An on-the-spot advertising challenge creating a short, impactful commercial.",  
+                    rules: [
+                        "Team event - 5 members per team.",
+                        "Each team will be given 3 minutes for preparation and 3 minutes to perform.",
+                        "Teams will be given a product or concept by the judge on the spot. Participants will be judged on creativity, relevance to the product or concept, storyline, team coordination, humour and originality.",
+                        "Vulgarity in any form will lead to disqualification.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSdfpeDQMwCZtkd_el6Gk9pmwyN1kiaYywrAL0kvX4t7MYvwCA/viewform?usp=header" 
+                },
+                { 
+                    name: "CASE-SOLVING MYSTERY – (Aurea Clavis)",
+                    desc: "A clue-based team challenge to uncover the truth step by step.",  
+                    rules: [
+                        "Team Event - 5 members per team.",
+                        "Maximum Duration: 1 hour.",
+                        "A team that solves the case and provides an accurate answer in the shortest duration will be the winning team.",
+                        "Teams will receive a case file containing the case description and a list of suspects.",
+                        "The hunt will involve solving a mystery with the chain of clues given.",
+                        "Clues will be hidden in various locations inside the college campus.",
+                        "Teams must find and solve each clue to progress to the next stage.",
+                        "Usage of mobile phones, internet or external help is prohibited during the hunt.",
+                        "Tampering with or hiding clues meant for other teams will result in disqualification.",
+                        "Teams must submit the final answer, including the correct suspect's name with any supporting reason, to the event coordinators.",
+                        "The decision of the organizers and judges will be final and binding."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSe7zLU7jXmrYa2bvGNpc6-3m4blCjjDAIIzNEWTGMaAjHKIpw/viewform?usp=header" 
+                },
+                { 
+                    name: "MAKEOVER – (Echo Belleza)",
+                    desc: "A theme-based makeover highlighting creativity and transformation.",  
+                    rules: [
+                        "Team event - Team of 2 members.",
+                        "Duration – 1.5 hours.",
+                        "Participants are required to showcase the origin and cultural significance.",
+                        "The team must consist of one artist and one model.",
+                        "All makeovers must be done during the event; no pre-done work.",
+                        "The required tools and materials must be brought by the participants.",
+                        "No vulgarity will be allowed in relation to clothing.",
+                        "The teams will be judged based on creativity, theme alignment, recreation and the overall impact of the makeover.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSdUaF_unSta9DKfv42HJbZ-fVy-qOy37uYSxm4YvE1TE04pdQ/viewform?usp=header" 
+                },
+                { 
+                    name: "SYNC IT – (Cultura Clips)",
+                    desc: "A synchronised dance reel blending rhythm and entertainment.",  
+                    rules: [
+                        "Team Event: 2 members per team.",
+                        "Duration: 30 seconds.",
+                        "Participants may practice in advance and perform to the background music (BGM) of their choice and the participants should be prepared and perform directly on stage.",
+                        "Vulgarity in costume, expressions, gestures, or performance will lead to disqualification.",
+                        "Judging will be based on synchronization, expressions, creativity, energy, and overall impact.",
+                        "Judges’ decision will be final and binding.",
+                        <span className="font-bold">The final audio track should be mailed to <a href="mailto:shasunshreyas@shasuncollege.edu.in" className="underline text-blue-600">shasunshreyas@shasuncollege.edu.in</a> on or before 10th February, 2026 along with names of all the participants, college name, event name, and phone number of the team lead.</span>
+                    ],
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSdXsCGhHXGmSDN9-Un4yTEB5BxEHOAIDkVCm8HZPRdYw2W29g/viewform?usp=header" 
+                },
+                { 
+                    name: "CHANNEL SURFING - (Memoria Waves)",
+                    desc: "A spontaneous performance event based on unexpected channel-switching prompts.",  
+                    rules: [
+                        "Team event – 4 members per team.",
+                        "Duration - 5 minutes.",
+                        "Participants have to enact the channel given by the judge and change accordingly to the channels switched on spot.",
+                        "No preparation time will be given.",
+                        "Vulgarity in any form will lead to disqualification.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSctpZSjAWfBq-qCM4dTRsgcBwRbJ_8uZ1iLYiwgGGi4n_puCA/viewform?usp=header" 
+                },
+                { 
+                    name: "MEHENDI – (Vestis Henna)",
+                    desc: "Culturally inspired mehendi designs celebrating tradition and artistry.",  
+                    rules: [
+                        "Team Event - 2 members per team.",
+                        "Duration - 1 hour.",
+                        "Participants are required to showcase the origin and cultural significance.",
+                        "The team must consist of one artist and one model.",
+                        "All necessary materials must be brought by the participants.",
+                        "The design must be original and created on the spot, pre-drawn outlines or stencils are strictly prohibited.",
+                        "Use of unfair means, plagiarism, or pre-made designs will lead to disqualification.",
+                        "The team with the most creative, culturally accurate, and visually appealing design will be declared as the winner.",
+                        "The decision of the judges will be final and binding."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSdD4sbflPbZcx-3vW_Y1RzLe5zNlQGE1YGXDEc3XRnfJG-AbQ/viewform?usp=header" 
+                },
+                { 
+                    name: "POTPOURRI - (Echo Fusion)",
+                    desc: "A multi-level team event testing creativity, communication, and spontaneity.",  
+                    rules: [
+                        "Team of 2 members.",
+                        "Level 1 - Pictionary. Pictionary challenges participants to draw visual clues that represent famous movie dialogues. It tests creativity, quick thinking, and the ability to identify dialogues through illustrations.",
+                        "Level 2 - Block and Tackle is a discussion-based challenge where participants defend either a happy or sad movie ending and justify which one leaves a stronger impact, showcasing their thinking and communication skills.",
+                        "Level 3 - Spin a Yarn. Spin a Yarn challenges participants to creatively twist stories by turning their worst memory into the best, and their best memory into the worst, using given clues. It tests imagination, storytelling skills, and quick thinking.",
+                        "The scores of all the three events will be aggregated to reveal the actual winner of the event.",
+                        "Usage of mobile phones are not allowed.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLSfwZ2CbL3qbdmQ3SkEr8hcgGzohP-jzlEu40xWXGErwJCDP4Q/viewform?usp=header" 
+                },
+                { 
+                    name: "RANGOLI - (Mandala Regalis)",
+                    desc: "An artistic expression celebrating Indian festivals, culture, and unity.",  
+                    rules: [
+                        "Team event - 3 members per team.",
+                        "Duration - 1 hour.",
+                        "Participants are required to showcase the origin and cultural significance of the chosen festivals.",
+                        "Participants are required to bring their own materials.",
+                        "Vulgarity in any form will lead to disqualification.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLScj16gmW6k7E4mC6y1rlMJZm3K_lFMzAoY4yGN8ddw449e8pA/viewform?usp=header" 
+                },
+                { 
+                    name: "FACE PAINTING – (Facies Regalis)",
+                    desc: "Face painting based on cultural themes and traditional colours.",  
+                    rules: [
+                        "Team event - 2 members per team.",
+                        "Duration - 1 hour.",
+                        "Participants are required to showcase the origin and cultural significance of the chosen festivals.",
+                        "Participants are required to bring their own materials.",
+                        "Vulgarity in any form will lead to disqualification.",
+                        "The decision of the judges will be final."
+                    ], 
+                    regLink: "https://docs.google.com/forms/d/e/1FAIpQLScV7d76VykUAwnbR0sIBs9QLiIn6a5eWqJUCww_vWaJ7IXHvg/viewform?usp=header" 
+                }
+            ];
+
+            const Card = ({ ev, idx, pageContext }) => {
+                const [show, setShow] = useState(false);
+                const displayedName = (ev.name === "MISS SHREYAS (Title Event)" && pageContext === 'INTER-DEPARTMENT') 
+                    ? "MISS SHASUN (Title Event)" 
+                    : ev.name;
+
+                return (
+                    <div className="glass p-6 md:p-8 rounded-[2rem] md:rounded-[3rem] border-t-[12px] border-[#800000] shadow-2xl hover:scale-[1.02] transition-all text-left group relative w-full overflow-hidden">
+                        <div className="absolute top-4 right-8 font-black text-3xl md:text-4xl text-amber-500/10 group-hover:opacity-100 opacity-20">{idx + 1}</div>
+                        <h3 className="text-lg md:text-xl font-black text-[#800000] uppercase mb-4">{displayedName}</h3>
+                        {ev.desc && <p className="text-gray-900 font-bold mb-6 text-xs md:text-sm italic">{ev.desc}</p>}
+                        
+                        <button 
+                            onClick={() => setShow(!show)} 
+                            className="w-full mb-4 py-3 btn-neon-rules text-[#800000] font-black uppercase text-[10px] rounded-xl"
+                        >
+                            {show ? "Hide Details" : "Learn Rules"}
+                        </button>
+                        
+                        {show && (
+                            <ul className="space-y-2 text-[10px] md:text-[11px] font-bold text-gray-800 animate-in slide-in-from-top">
+                                {ev.rules.map((r, i) => <li key={i} className="flex gap-2"><span>◈</span>{r}</li>)}
+                            </ul>
+                        )}
+                        {pageContext === 'INTER-COLLEGIATE' && ev.regLink && (
+                            <button onClick={() => window.open(ev.regLink, '_blank')} 
+                                className="w-full bg-amber-500 text-[#800000] py-3 rounded-2xl font-black uppercase tracking-widest text-[10px] shadow-lg mt-4">
+                                Register
+                            </button>
+                        )}
+                    </div>
+                );
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col relative w-full overflow-x-hidden">
+                    <header className="bg-white py-2 flex justify-center border-b sticky top-0 z-[100] shadow-sm w-full">
+                        <img src="./logo.jpg" alt="Shasun Logo" className="h-16 md:h-24 object-contain" />
+                    </header>
+
+                    <nav className="sticky top-[60px] md:top-[96px] z-[90] glimmer-bg-maroon shadow-xl border-b-2 border-amber-600 px-4 py-3 w-full">
+                        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                            <span className="text-lg md:text-xl font-black text-amber-400 tracking-widest uppercase text-center">SHREYAS 2026</span>
+                            <div className="flex flex-wrap justify-center gap-2">
+                                <NavBtn label="HOME" target="HOME" />
+                                <NavBtn label="INTER-COLLEGIATE" target="INTER-COLLEGIATE" />
+                                <NavBtn label="INTER-DEPARTMENT" target="INTER-DEPARTMENT" />
+                                <NavBtn label="CONTACT US" target="CONTACT" />
+                            </div>
+                        </div>
+                    </nav>
+
+                    <main className="flex-grow w-full overflow-x-hidden">
+                        {page === 'HOME' && (
+                            <div className="fade-in w-full">
+                                <section className="hero-container">
+                                    <img src="./HERO BG.jpg" className="hero-img" alt="Hero Background" />
+                                    <div className="btn-middle-wrap">
+                                        <button onClick={() => setPage('INTER-COLLEGIATE')} className="btn-main glimmer-bg-maroon text-[10px] md:text-sm">INTER-COLLEGIATE</button>
+                                        <button onClick={() => setPage('INTER-DEPARTMENT')} className="btn-main glimmer-bg-amber text-[10px] md:text-sm">INTER-DEPARTMENTAL</button>
+                                    </div>
+                                </section>
+
+                                <img src="./INTERCOLLEGIATE MAIN.jpeg" className="w-full shadow-2xl" alt="Event Map" />
+
+                                <section className="py-12 md:py-24 px-4 md:px-6 bg-fixed bg-cover" style={{backgroundImage: "url('./INTERCOLLEGIATE BG.jpeg')"}}>
+                                    <div className="max-w-5xl mx-auto space-y-16">
+                                        <div className="glass p-6 md:p-12 rounded-[2rem] md:rounded-[3rem] border-x-[8px] md:border-x-[12px] border-[#800000] shadow-2xl">
+                                            <h2 className="text-3xl md:text-5xl font-black text-[#800000] mb-8 uppercase text-center">ABOUT THE THEME</h2>
+                                            <div className="text-lg md:text-2xl font-bold text-gray-800 leading-relaxed md:leading-loose space-y-8 text-center tracking-wide">
+                                                <p>Memoria: Echoes of Culture represents the beliefs and traditions that have shaped our lives across years and regions. The theme focuses on remembering and honouring the cultural practices, festivals, art forms, and stories that define different places and communities.</p>
+                                                <p>Memoria brings together the ethnicity of belief and culture, showcasing how traditions are celebrated for a reason through festivals, folk dances of various states, and the lifestyles of their people.</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="glass p-6 md:p-12 rounded-[2rem] md:rounded-[4rem] border-x-[8px] md:border-x-[12px] border-amber-600 shadow-2xl">
+                                            <h2 className="text-3xl md:text-5xl font-black text-[#800000] mb-8 uppercase text-center">GENERAL INSTRUCTIONS</h2>
+                                            <ul className="text-sm md:text-lg font-bold space-y-4 leading-tight px-3 text-gray-800">
+                                                <li>1. Only girls are allowed.</li>
+                                                <li>2. College teams are limited to one entry per shift.</li>
+                                                <li>3. ID card is mandatory.</li>
+                                                <li>4. All performances must adhere to the mentioned theme.</li>
+                                                <li>5. Registration is mandatory and must be completed at least one hour prior to the event.</li>
+                                                <li>6. Participants are expected to be present at the venue 30 minutes prior to the scheduled time.</li>
+                                                <li>7. The timings and venues for the competitions are subject to change.</li>
+                                                <li>8. Violation of rules and vulgarity in any form will lead to disqualification. Harming the sentiments of any individual or community will not be entertained.</li>
+                                                <li>9. Usage of inflammable objects inside the campus is prohibited.</li>
+                                                <li>10. The judges' decision will be final, and no change will be entertained.</li>
+                                                <li>11. Space for parking vehicles will not be provided inside the campus.</li>
+                                                <li>12. Participants in multiple events must notify the coordinators in advance. The campus is strictly vegetarian. The students should adhere to the same.</li>
+                                                <li>13. Students entering campus should strictly follow the dress code. The attire should be below knee length. Sleeveless outfits will NOT be allowed.</li>
+                                                <li>14. The audio track should be mailed to (<a href="mailto:shasunshreyas@shasuncollege.edu.in" className="underline text-blue-600">shasunshreyas@shasuncollege.edu.in</a>) on or before 8th February 2026 along with the names of the participants, college name, event name and phone number.</li>
+                                            </ul>
+                                        </div>
+
+                                        <div className="glass p-6 md:p-12 rounded-[2rem] md:rounded-[4rem] border-x-[8px] md:border-x-[12px] border-[#800000] shadow-2xl">
+                                            <h2 className="text-3xl md:text-5xl font-black text-[#800000] mb-10 uppercase text-center tracking-tight">REGISTRATION RULES</h2>
+                                            <ul className="text-sm md:text-lg font-bold space-y-4 leading-tight px-3 text-gray-800">
+                                                <li>1. No registration fee. Students can register through the links provided in this website.</li>
+                                                <li>2. Participants are allowed to take part in more than one competition.</li>
+                                                <li>3. Audio tracks and digital content must be sent to <a href="mailto:shasunshreyas@shasuncollege.edu.in" className="underline text-blue-600">shasunshreyas@shasuncollege.edu.in</a></li>
+                                                <li>4. Post registration, the students must join the respective WhatsApp groups for further information about the competitions.</li>
+                                                <li>5. For group events, one member from the group must register and type the list of all the team members in the registration form.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section className="bg-[#0a0000] py-12 md:py-24 flex flex-col items-center">
+                                    <h2 className="text-amber-500 font-black mb-16 text-2xl md:text-4xl uppercase tracking-widest text-center px-4">STUDENT COUNCIL EVENT GALLERY</h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 px-6 md:px-12 max-w-7xl">
+                                        <img src="./council img.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="council" />
+                                        <img src="./performance img 1.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="performance" />
+                                        <img src="./performance img 2.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="performance" />
+                                        <img src="./celeb img 1.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="celeb" />
+                                        <img src="./celeb img 2.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="celeb" />
+                                        <img src="./celeb img 3.jpg" className="rounded-[2rem] md:rounded-[3rem] w-full shadow-2xl" alt="celeb" />
+                                    </div>
+                                </section>
+                            </div>
+                        )}
+
+                        {(page === 'INTER-COLLEGIATE' || page === 'INTER-DEPARTMENT') && (
+                            <div className="min-h-screen py-12 md:py-24 px-6 md:px-12 w-full" style={{
+                                backgroundImage: `url('./${page === 'INTER-COLLEGIATE' ? 'INTERCOLLEGIATE' : 'INTERDEPARTMENTAL'} BG.jpeg')`,
+                                backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundAttachment: 'fixed'
+                            }}>
+                                <div className="max-w-7xl mx-auto text-center">
+                                    <h1 className="text-4xl md:text-[8rem] font-black text-[#800000] mb-12 uppercase leading-none drop-shadow-2xl">
+                                        {page}
+                                    </h1>
+                                    <h2 className="text-2xl md:text-4xl font-black text-amber-800 mb-12 uppercase underline decoration-amber-500 decoration-8">On-Stage Events</h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-32">
+                                        {onStage.map((ev, i) => <Card key={i} ev={ev} idx={i} pageContext={page} />)}
+                                    </div>
+                                    <h2 className="text-2xl md:text-4xl font-black text-amber-800 mb-12 uppercase underline decoration-amber-500 decoration-8">Off-Stage Events</h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                                        {offStage.map((ev, i) => <Card key={i} ev={ev} idx={i + 4} pageContext={page} />)}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {page === 'CONTACT' && (
+                             <div className="min-h-screen py-24 px-12 text-center">
+                                <h1 className="text-5xl font-black text-[#800000] mb-12 uppercase">CONTACT US</h1>
+                                <p className="text-xl font-bold">Please refer to the footer for detailed contact information.</p>
+                             </div>
+                        )}
+                    </main>
+
+                    <footer className="bg-[#1a0000] text-gray-400 py-16 md:py-24 px-6 md:px-8 border-t-8 border-amber-600 uppercase text-xs font-black z-10 w-full">
+  <div className="max-w-7xl mx-auto">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 items-start">
+      
+      {/* Column 1: Title & Socials */}
+      <div className="space-y-6 text-center md:text-left">
+        <h2 className="text-3xl md:text-4xl font-black text-amber-500 tracking-widest uppercase glimmer-text">SHREYAS 2026</h2>
+        <p className="text-amber-200 text-base md:text-lg border-l-0 md:border-l-4 border-amber-600 md:pl-4 italic glimmer-text">Memoria – Echoes of Culture</p>
+        <a href="https://instagram.com/shasunsoyuz" target="_blank" rel="noopener noreferrer" className="group flex items-center justify-center md:justify-start gap-3 transition-colors duration-300">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" className="w-7 h-7 filter grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110" />
+          <span className="text-amber-500 underline text-lg md:text-xl lowercase hover:text-white transition-colors">@shasunsoyuz</span>
+        </a>
+      </div>
+
+      {/* Column 2: Map Section */}
+      <div className="flex flex-col items-center md:items-start gap-4">
+        <h3 className="text-amber-500 text-lg md:text-xl tracking-[0.2em] uppercase font-bold text-center md:text-left">
+          GET DIRECTIONS
+        </h3>
+        <div className="map-wrapper mt-4 border-4 border-amber-600 rounded-2xl overflow-hidden shadow-2xl w-fit h-fit">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Shri+Shankarlal+Sundarbai+Shasun+Jain+College+for+Women+T.Nagar+Chennai" target="_blank" rel="noopener noreferrer" className="block">
+                                    <img src="./Shasun College Map.png" alt="Shasun College Map" className="block w-full h-auto transition-transform duration-300 hover:scale-105" />
+                                </a>
+                            </div>
+      </div>
+
+      {/* Column 3: Contact Box */}
+      <div className="relative group">
+        <div className="golden-border-box rounded-xl p-[2px]">
+          <div className="relative rounded-xl bg-black/60 p-6 md:p-8 z-10">
+            <div className="text-center md:text-right space-y-6 relative z-10">
+              <h3 className="text-amber-500 text-lg md:text-xl tracking-[0.2em] border-b border-amber-900 pb-2 inline-block uppercase font-bold">
+                CONTACT US
+              </h3>
+              
+              <div className="space-y-4 text-amber-600 text-sm font-black uppercase">
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-amber-500 underline mb-1">Cultural Secretaries:</p>
+                    <p>MS. R. Taarika – 7010608991</p>
+                    <p>MS. S.B. Sujitra – 9884636616</p>
+                  </div>
+
+                  <div>
+                    <p className="text-amber-500 underline mb-1">Chairperson:</p>
+                    <p>MS. S. Indhira – 7708347306</p>
+                  </div>
+
+                  <div>
+                    <p className="text-amber-500 underline mb-1">Vice Chairperson:</p>
+                    <p>MS. J. Vidutha – 9345184352</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Bottom Credits */}
+    <div className="mt-20 pt-10 border-t border-gray-900 text-center space-y-2">
+      <p className="text-amber-600 font-black tracking-[0.3em] text-[10px] md:text-sm uppercase glimmer-text">
+          ORGANISED BY STUDENT COUNCIL <span className="whitespace-nowrap">2025-2026</span>
+      </p>
+      <p className="text-[9px] tracking-[0.4em] md:tracking-[0.8em] text-gray-700 uppercase">SHREYAS 2026 © ALL RIGHTS RESERVED</p>
+    </div>
+  </div>
+</footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
